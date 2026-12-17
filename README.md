@@ -3,6 +3,7 @@
 A blueprint-style electronics workbench for learning breadboard wiring, digital logic, and microcontroller programming. Wire a circuit, run firmware in the simulator, and inspect live pin states and waveforms.
 
 [Try the browser demo](https://artoco-portfolio.vercel.app/labs/circuit/)
+[Watch the 2-minute Circuit Lab demo](Circuit-Lab-Demo.mp4)
 
 ## Examples
 
