@@ -1,0 +1,56 @@
+{
+  "name": "circuit-lab-desktop",
+  "version": "1.0.0",
+  "description": "Offline Circuit Lab workbench and Arduino sketch tools",
+  "author": "AC Portfolio",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "stage": "node stage.cjs",
+    "package:win": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.artoco.circuitlab",
+    "productName": "Circuit Lab",
+    "npmRebuild": false,
+    "electronDist": ".build/electron-dist",
+    "directories": {
+      "output": ".build/release"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "arduino-service.cjs",
+      "site/**/*",
+      "THIRD-PARTY.md"
+    ],
+    "extraResources": [
+      {
+        "from": ".build/arduino",
+        "to": "arduino",
+        "filter": ["bin/**", "data/**", "!data/tmp/**"]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false,
+      "icon": ".build/circuit-lab.ico",
+      "artifactName": "Circuit Lab Setup.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Circuit Lab",
+      "include": "installer.nsh",
+      "installerIcon": ".build/circuit-lab.ico",
+      "uninstallerIcon": ".build/circuit-lab.ico"
+    }
+  }
+}

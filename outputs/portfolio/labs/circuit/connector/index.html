@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Lab Connector — AC Portfolio</title>
+<meta name="description" content="Set up Arduino sketch compilation and USB uploads for Circuit Lab.">
+<style>
+  :root{color-scheme:dark;background:#061326;color:#deecf7;font:16px/1.65 system-ui,sans-serif}
+  body{margin:0}
+  main{max-width:760px;margin:auto;padding:clamp(25px,7vw,76px) 22px}
+  a{color:#aed2ed;text-underline-offset:3px}
+  h1{font-size:clamp(32px,7vw,50px);line-height:1.12;letter-spacing:-.04em;margin:20px 0 12px}
+  h2{font-size:20px;margin:0 0 9px}
+  p{margin:0 0 12px}
+  section{border-top:1px solid #34516a;padding:22px 0}
+  li{margin:.48em 0}
+  code{font:13px ui-monospace,Consolas,monospace;color:#ffbc86;overflow-wrap:anywhere}
+  .download{display:inline-block;background:#f2a56f;color:#071827;font-weight:650;text-decoration:none;border-radius:3px;padding:9px 15px;margin:5px 0 25px}
+  .platforms{color:#aac3d7}
+  .platforms strong{color:#deecf7}
+</style>
+<main>
+  <a href="/labs/circuit/">← Circuit Lab</a>
+  <h1>Circuit Lab Connector</h1>
+  <p>Compile Arduino sketches on your computer, then upload them to the simulator or to a board over USB.</p>
+  <a class="download" href="/labs/circuit/connector/circuit-lab-connector.zip" download>Download connector</a>
+  <section>
+    <h2>Connect the editor</h2>
+    <ol>
+      <li>Install <a href="https://nodejs.org/en/download">Node.js</a> and <a href="https://www.arduino.cc/en/software">Arduino IDE 2</a> or <a href="https://arduino.github.io/arduino-cli/latest/installation/">Arduino CLI</a>.</li>
+      <li>Extract the download. On Windows, run <strong>Start Circuit Lab Connector.cmd</strong>. On macOS or Linux, run <code>node circuit-lab-connector.cjs</code> from the extracted folder.</li>
+      <li>In Circuit Lab, open <strong>Code</strong>. Enter the pairing code shown in the connector terminal and choose <strong>Connect</strong>. Keep the small browser window open and return to the editor.</li>
+    </ol>
+    <p>Keep the connector window open while compiling or uploading. It listens on this computer and uses your installed Arduino board packages and libraries.</p>
+  </section>
+  <section>
+    <h2>Install the board package</h2>
+    <p>In Arduino IDE, add the package index in Preferences where indicated, then install the package in Boards Manager.</p>
+    <ul class="platforms">
+      <li><strong>Uno R3, classic Nano and Mega 2560</strong> use Arduino AVR Boards.</li>
+      <li><strong>ATtiny85</strong> uses ATTinyCore. Add <code>https://drazzy.com/package_drazzy.com_index.json</code>. USB upload uses an Arduino running ArduinoISP connected to the ATtiny85.</li>
+      <li><strong>Original Raspberry Pi Pico</strong> uses the <a href="https://arduino-pico.readthedocs.io/en/latest/install.html">Arduino-Pico board package</a>. For the first USB upload, plug in while holding BOOTSEL.</li>
+      <li><strong>Classic ESP32 DevKitC</strong> uses the <a href="https://docs.espressif.com/projects/arduino-esp32/en/latest/installing.html">Arduino-ESP32 board package</a>. Connect the board with a USB data cable.</li>
+    </ul>
+    <p>Verified with Arduino AVR Boards 1.8.6, ATTinyCore 1.5.2, Arduino-Pico 4.3.1, and Arduino-ESP32 2.0.17.</p>
+  </section>
+  <section>
+    <h2>Verify and upload</h2>
+    <p><strong>Verify</strong> compiles the sketch and shows warnings and errors in the editor. <strong>Upload to simulator</strong> loads the compiled program into the selected controller. Connect power and ground in the lab to run it.</p>
+    <p>For hardware, open <strong>USB board</strong>, refresh and select its port, then choose <strong>Upload via USB</strong>. Close Arduino IDE’s Serial Monitor first if it has the port open.</p>
+  </section>
+</main>
+</html>

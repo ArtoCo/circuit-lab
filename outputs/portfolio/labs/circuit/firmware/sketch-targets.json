@@ -1,0 +1,60 @@
+{
+  "uno": {
+    "name": "Arduino Uno R3",
+    "fqbn": "arduino:avr:uno",
+    "core": "arduino:avr",
+    "extension": "hex",
+    "pin": "LED_BUILTIN",
+    "pinLabel": "D13 / on-board LED",
+    "usb": "Connect an Uno R3 with a USB data cable and choose its serial port."
+  },
+  "nano": {
+    "name": "Arduino Nano (ATmega328P)",
+    "fqbn": "arduino:avr:nano:cpu=atmega328",
+    "core": "arduino:avr",
+    "extension": "hex",
+    "pin": "LED_BUILTIN",
+    "pinLabel": "D13 / on-board LED",
+    "usb": "Connect the classic ATmega328P Nano. Select Old bootloader if the standard upload times out."
+  },
+  "mega": {
+    "name": "Arduino Mega 2560 R3",
+    "fqbn": "arduino:avr:mega:cpu=atmega2560",
+    "core": "arduino:avr",
+    "extension": "hex",
+    "pin": "LED_BUILTIN",
+    "pinLabel": "D13 / on-board LED",
+    "usb": "Connect a Mega 2560 with a USB data cable and choose its serial port."
+  },
+  "attiny85": {
+    "name": "ATtiny85",
+    "fqbn": "ATTinyCore:avr:attinyx5:chip=85,clock=1internal",
+    "core": "ATTinyCore:avr",
+    "index": "https://drazzy.com/package_drazzy.com_index.json",
+    "extension": "hex",
+    "pin": "0",
+    "pinLabel": "PB0 / package pin 5",
+    "programmer": "arduinoasisp",
+    "usb": "Use an Arduino running the ArduinoISP sketch. Connect it to the ATtiny85 ISP pins and select the programmer’s USB serial port. This profile uses the factory 1 MHz clock."
+  },
+  "pico": {
+    "name": "Raspberry Pi Pico (RP2040)",
+    "fqbn": "rp2040:rp2040:rpipico",
+    "core": "rp2040:rp2040",
+    "index": "https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json",
+    "extension": "uf2",
+    "pin": "LED_BUILTIN",
+    "pinLabel": "GP25 / on-board LED",
+    "usb": "For the first upload, hold BOOTSEL while plugging in the original Pico. Refresh ports and choose its UF2 bootloader."
+  },
+  "esp32": {
+    "name": "ESP32 DevKitC (classic ESP32)",
+    "fqbn": "esp32:esp32:esp32",
+    "core": "esp32:esp32",
+    "index": "https://espressif.github.io/arduino-esp32/package_esp32_index.json",
+    "extension": "bin",
+    "pin": "2",
+    "pinLabel": "GPIO2 / external LED",
+    "usb": "Choose the DevKitC serial port. If the uploader cannot connect, hold BOOT as it begins connecting."
+  }
+}

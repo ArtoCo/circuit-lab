@@ -1,0 +1,8 @@
+**/node_modules/
+**/.build/
+work/circuit-desktop/site/
+**/dist/
+.env*
+*.pem
+*.pfx
+*.exe

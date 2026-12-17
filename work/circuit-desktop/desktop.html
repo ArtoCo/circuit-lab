@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Lab Offline Guide</title>
+<link rel="stylesheet" href="/desktop/guide.css">
+<main>
+  <h1>Circuit Lab desktop</h1>
+  <p>Build and save circuits, run the simulator, and upload Arduino sketches on this computer.</p>
+  <section>
+    <h2>Compile a sketch</h2>
+    <ol>
+      <li>Place or select a controller, then open the <strong>Code</strong> monitor icon.</li>
+      <li>Write Arduino C++ and choose <strong>Verify</strong> to compile it.</li>
+      <li>Choose <strong>Upload to simulator</strong>. Connect the project’s power and ground, then run the circuit.</li>
+    </ol>
+    <p>The included board packages cover Uno R3, classic Nano, Mega 2560, ATtiny85, Raspberry Pi Pico RP2040, and classic ESP32 DevKitC.</p>
+  </section>
+  <section>
+    <h2>Upload to USB hardware</h2>
+    <p>Connect your board with a data cable. Open <strong>USB board</strong> in the editor, refresh the port list, select the board and choose <strong>Upload via USB</strong>.</p>
+    <p>For an original Pico in BOOTSEL mode, hold BOOTSEL while connecting it. A bare ATtiny85 uses an Arduino running ArduinoISP. Some USB serial adapters require their vendor’s Windows driver.</p>
+  </section>
+  <section>
+    <h2>Move a project between versions</h2>
+    <p>Use <strong>Export</strong> to save a project JSON, then import it in the other version. If you use a custom Pico or ESP32 image, keep its firmware file or saved sketch with the project.</p>
+    <a href="https://artoco-portfolio.vercel.app/labs/circuit/" target="_blank" rel="noopener">Open the online lab ↗</a>
+  </section>
+  <section>
+    <h2>Third-party tools</h2>
+    <p><a href="/desktop/THIRD-PARTY.md" target="_blank">See the board packages, runtime, and their source projects.</a></p>
+  </section>
+</main>
+</html>

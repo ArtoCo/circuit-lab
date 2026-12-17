@@ -1,0 +1,9 @@
+Circuit Lab controller engines
+
+AVR8js 0.21.1 (MIT), with a corrected ATtiny85 Timer1 model. https://github.com/wokwi/avr8js
+RP2040js 1.4.4 (MIT). https://github.com/wokwi/rp2040js
+Raspberry Pi RP2040 boot ROM B1, revision 00a4a19114195e20fb817bdfbca1165e157eef37. https://github.com/raspberrypi/pico-bootrom-rp2040
+Pico SDK 2.1.1 is used to build the default UF2 example. https://github.com/raspberrypi/pico-sdk
+Espressif ESP-EMU 1.5.0 (Apache 2.0). https://github.com/espressif/esp-emulator
+
+The corresponding license texts are included in this directory.
