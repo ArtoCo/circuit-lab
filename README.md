@@ -20,3 +20,9 @@ When reporting a bug, include the app version, your operating system, steps to r
 ## License
 
 Original Circuit Lab code is MIT. Third-party software and assets keep their respective licenses and notices.
+
+<img width="1349" height="711" alt="b08f97e0-c623-424a-ac7a-ce334ffe6b60" src="https://github.com/user-attachments/assets/b089c37b-6636-4fe7-b055-bdf760e7f442" />
+
+<img width="1348" height="716" alt="7528372f-29e3-420b-a337-1d979b68ca6d" src="https://github.com/user-attachments/assets/85bb5b9a-9ddf-41c3-908e-542ae0b16bf3" />
+
+
