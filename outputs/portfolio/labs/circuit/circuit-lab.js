@@ -872,25 +872,41 @@ const lampInitialize=initializeCreator;initializeCreator=()=>{if(root.getAttribu
 // Standalone page storage, help, keyboard camera controls and dialog focus.
 // Circuit data stays in this browser. JSON export is the portable copy.
 const STORAGE_KEY='ac.circuit-lab.project.v1';
+const STORAGE_TEXT_LIMIT=2000000;
 let storageTimer=0,storageFailure=false,dialogReturnFocus=null;
 function storageStatus(text){const el=$('#cw-storage-status');if(el)el.textContent=text;}
-function readStoredCircuit(){try{const text=localStorage.getItem(STORAGE_KEY);if(!text||text.length>2000000)return null;const data=JSON.parse(text);return data.version===1?data.state:null;}catch{return null;}}
+function readStoredCircuit(){try{const text=localStorage.getItem(STORAGE_KEY);if(!text||text.length>STORAGE_TEXT_LIMIT)return null;const data=JSON.parse(text);return data.version===1?data.state:null;}catch{return null;}}
 const circuitStore={widgetState:readStoredCircuit()};
 const pageFitCamera=creatorFitCamera;
 creatorFitCamera=()=>{pageFitCamera();if(W<600){camera.panX+=22;drawWorld();updateReadings();}};
 const pageSetPower=setPower;
 setPower=on=>{pageSetPower(on);if(on&&power){clearTimeout(toastTimer);$('#cw-toast').hidden=true;}};
 function validStoredScene(p){
-  if(!p||!names[p.project]||!Array.isArray(p.parts)||p.parts.length>100||!Array.isArray(p.wires)||p.wires.length>200||!Array.isArray(p.boards)||p.boards.length>8)return false;
+  if(!p||!names[p.project]||!Array.isArray(p.parts)||!Array.isArray(p.wires)||!Array.isArray(p.boards))return false;
   const ids=new Set();
   if(!p.parts.every(part=>{if(!part||typeof part.id!=='string'||part.id.length>64||ids.has(part.id)||!PARTS.some(type=>type.type===part.type)||!Number.isFinite(part.x)||!Number.isFinite(part.y)||Math.abs(part.x)>50000||Math.abs(part.y)>50000)return false;ids.add(part.id);return (part.r===undefined||Number.isFinite(part.r))&&(part.value===undefined||typeof part.value==='string'||Number.isFinite(part.value))&&(part.pins===undefined||Number.isInteger(part.pins)&&part.pins>=1&&part.pins<=64);}))return false;
   if(!p.boards.every(board=>board&&BOARDS.some(type=>type.type===board.type)&&Number.isFinite(board.x)&&Number.isFinite(board.y)&&Math.abs(board.x)<50000&&Math.abs(board.y)<50000))return false;
   if(!p.wires.every(wire=>wire&&['a','b'].every(side=>Array.isArray(wire[side])&&wire[side].length===3&&wire[side].every(v=>Number.isFinite(v)&&Math.abs(v)<50000)&&(!wire[side+'Port']||typeof wire[side+'Port'].part==='string'&&typeof wire[side+'Port'].pin==='string'))))return false;
-  return !p.notes||Array.isArray(p.notes)&&p.notes.length<=100&&p.notes.every(note=>note&&Number.isFinite(note.x)&&Number.isFinite(note.y)&&typeof note.text==='string'&&note.text.length<=1000);
+  return !p.notes||Array.isArray(p.notes)&&p.notes.every(note=>note&&Number.isFinite(note.x)&&Number.isFinite(note.y)&&typeof note.text==='string'&&note.text.length<=1000);
 }
 function writeStoredCircuit(){
   clearTimeout(storageTimer);storageTimer=0;
-  try{const state={modelContent:{project,view,selected,activeTool},privateContent:{...snapshot(),camera:{...camera},layers:{...layers}}};const text=JSON.stringify({version:1,state});if(text.length>2000000)throw Error('Project too large');localStorage.setItem(STORAGE_KEY,text);circuitStore.widgetState=state;storageFailure=false;storageStatus('Saved on this device');}
+  try{
+    const privateContent={...snapshot(),camera:{...camera},layers:{...layers}};
+    if(!validStoredScene(privateContent)){
+      storageStatus('Circuit could not be saved');
+      if(!storageFailure)toast('Correct the invalid part or connection before saving.');
+      storageFailure=true;
+      return;
+    }
+    const state={modelContent:{project,view,selected,activeTool},privateContent};
+    const text=JSON.stringify({version:1,state});
+    if(text.length>STORAGE_TEXT_LIMIT)throw Error('Project too large');
+    localStorage.setItem(STORAGE_KEY,text);
+    circuitStore.widgetState=state;
+    storageFailure=false;
+    storageStatus('Saved on this device');
+  }
   catch{storageStatus('Export JSON to save');if(!storageFailure){storageFailure=true;toast('Browser saving is unavailable. Use Export → Project JSON to keep this circuit.');}}
 }
 save=()=>{storageStatus('Saving…');clearTimeout(storageTimer);storageTimer=setTimeout(writeStoredCircuit,250);};
